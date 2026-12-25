@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f0" />
+    <meta name="description" content="A little color. A little logic. Play a fresh take on Mastermind: six colors, four hidden pegs, and ten chances to crack the code." />
+    <title>Mastermind — Think in color.</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game">Skip to game</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./" aria-label="Mastermind home">
+          <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          mastermind<span class="wordmark-period">.</span>
+        </a>
+        <span class="header-note">A SMALL GAME FOR YOUR BIG IDEAS.</span>
+        <button class="button button-outline how-to-button" type="button" data-open-rules>
+          How to play <span class="question-icon" aria-hidden="true">?</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="tiny-star" aria-hidden="true">✳</span> THE CLASSIC CODEBREAKING GAME, REIMAGINED</p>
+            <h1 id="page-title">Think in <em>color.</em></h1>
+            <p class="hero-description">Four hidden colors. Ten chances. One clever you.<br />A little deduction goes a long way.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-label">A GOOD DAY TO<br />CRACK A CODE.</div>
+            <svg class="sketch-arrow" viewBox="0 0 120 65" fill="none"><path d="M6 10c32-15 86-1 76 28-7 19-30 12-18-2 9-11 27-6 44 10m-3-17 7 19-21-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div class="art-pegs"><span class="art-peg art-peg-blue"></span><span class="art-peg art-peg-orange"></span><span class="art-peg art-peg-purple"></span><span class="art-peg art-peg-green"></span></div>
+            <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">+</span>
+          </div>
+        </section>
+
+        <section class="game-layout" id="game" aria-label="Mastermind game">
+          <div class="board-card">
+            <div class="board-heading">
+              <div><p class="eyebrow small-eyebrow">THE CHALLENGE</p><h2>Crack the code<span class="accent-period">.</span></h2></div>
+              <button class="text-button new-game-button" type="button" data-new-game><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 6a7 7 0 1 0 1 7M16 2v5h-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> New game</button>
+            </div>
+            <div class="board-column-labels" aria-hidden="true"><span>ATTEMPT</span><span>YOUR CODE</span><span>FEEDBACK</span></div>
+            <ol id="guess-list" class="guess-list" aria-label="Guess history"></ol>
+            <div class="secret-strip">
+              <div class="secret-label"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5" y="8" width="10" height="9" rx="2" stroke="currentColor" stroke-width="1.4" /><path d="M7 8V5a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.4" /><circle cx="10" cy="12" r="1" fill="currentColor" /></svg><span id="secret-label">A LITTLE MYSTERY</span></div>
+              <div id="secret-code" class="secret-code" aria-label="The secret code is hidden"><span>?</span><span>?</span><span>?</span><span>?</span></div>
+              <span class="secret-note" id="secret-note">That’s for you to figure out.</span>
+            </div>
+          </div>
+
+          <aside class="game-sidebar" aria-label="Game controls and guide">
+            <section class="control-card" aria-labelledby="move-title">
+              <div class="control-topline"><span class="eyebrow small-eyebrow" id="attempt-label">LET’S GET STARTED</span><span class="attempt-badge" id="attempt-badge">01 <span>/ 10</span></span></div>
+              <h2 id="move-title">Make your move.</h2>
+              <p class="control-description" id="move-description">Pick a color for each peg.<br /> Follow your hunch. You’ve got this.</p>
+              <div class="palette" id="palette" role="group" aria-label="Choose a color"></div>
+              <div class="draft-actions"><span class="repeat-note">Yes, colors can repeat.</span><div><button class="icon-button" id="undo-button" type="button" aria-label="Undo last change" title="Undo last change" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4-4 4 4 4M3 8h8a5 5 0 1 1 0 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button><button class="text-button clear-button" id="clear-button" type="button" disabled>Clear</button></div></div>
+              <button class="button check-button" id="check-button" type="button" disabled><span>Check guess</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              <p class="keyboard-hint" id="keyboard-hint">Or use <kbd>1</kbd> – <kbd>6</kbd> and press <kbd>enter ↵</kbd></p>
+              <button class="labels-toggle" id="labels-toggle" type="button" aria-pressed="false"><span class="toggle-track" aria-hidden="true"><span></span></span> Show color letters</button>
+            </section>
+
+            <section class="feedback-card" aria-labelledby="feedback-title">
+              <div class="card-small-heading"><span class="mini-spark" aria-hidden="true">✳</span><h3 id="feedback-title">A little feedback goes a long way.</h3></div>
+              <div class="legend-item"><span class="feedback-peg exact" aria-hidden="true"></span><p><strong>Right color. Right place.</strong><span>You’re right on the money.</span></p></div>
+              <div class="legend-item"><span class="feedback-peg misplaced" aria-hidden="true"></span><p><strong>Right color. New place.</strong><span>Good color, wrong address.</span></p></div>
+              <div class="legend-item"><span class="feedback-peg empty" aria-hidden="true"></span><p><strong>No match this time.</strong><span>One less possibility.</span></p></div>
+              <p class="feedback-footnote">Feedback shows counts, not peg positions.</p>
+            </section>
+
+            <section class="stats-card" aria-label="Your stats on this browser"><div><span class="stat-label">PLAYED</span><strong id="stat-played">00</strong></div><div><span class="stat-label">WIN RATE</span><strong id="stat-rate">—</strong></div><div><span class="stat-label">BEST</span><strong id="stat-best">—</strong></div></section>
+          </aside>
+        </section>
+        <div class="under-board"><p><span class="status-dot" aria-hidden="true"></span><span id="game-status" role="status" aria-live="polite">A fresh code. A clean slate. Let’s see what you’ve got.</span></p><span class="possibilities">6 COLORS <span>×</span> 4 PEGS <span>=</span> 1,296 POSSIBILITIES</span></div>
+      </main>
+
+      <footer class="site-footer"><p>A game of deduction. <span>A moment for your mind.</span></p><span>MADE FOR CURIOUS MINDS <span class="footer-star" aria-hidden="true">✳</span></span></footer>
+    </div>
+
+    <dialog id="rules-dialog" class="modal" aria-labelledby="rules-title">
+      <div class="modal-content"><button class="modal-close icon-button" type="button" data-close-dialog aria-label="Close instructions">×</button><span class="modal-eyebrow">A QUICK FIELD GUIDE</span><h2 id="rules-title">A little logic.<br />A lot of possibility.</h2><p>A secret combination of four colors is waiting to be found. You have ten guesses to figure it out.</p><ol class="rules-steps"><li><span>01</span><div><strong>Make a colorful guess.</strong><p>Choose four pegs from six colors. A color can appear more than once. Click a peg to change it.</p></div></li><li><span>02</span><div><strong>Read between the pegs.</strong><p>A dark dot means a correct color in the correct place. An outlined dot means a correct color in a different place. Feedback is grouped, not positional.</p></div></li><li><span>03</span><div><strong>Put the pieces together.</strong><p>Use each clue to narrow the possibilities. Find all four exact matches before your ten guesses run out.</p></div></li></ol><div class="shortcut-box"><strong>Keep your hands on the keys.</strong><p><kbd>1</kbd>–<kbd>6</kbd> choose colors · <kbd>←</kbd> <kbd>→</kbd> select a peg<br /><kbd>backspace</kbd> remove a peg · <kbd>enter</kbd> check your guess<br /><kbd>N</kbd> new game · <kbd>?</kbd> this little guide</p></div><button class="button check-button" type="button" data-close-dialog>Got it. Let’s play. <span aria-hidden="true">↗</span></button></div>
+    </dialog>
+
+    <dialog id="new-game-dialog" class="modal small-modal" aria-labelledby="new-game-title"><div class="modal-content"><button class="modal-close icon-button" type="button" data-close-dialog aria-label="Cancel new game">×</button><span class="modal-eyebrow">A FRESH START</span><h2 id="new-game-title">New code.<br />New possibilities.</h2><p>You’re partway through this code. Starting a new game will clear your current guesses.</p><div class="modal-actions"><button class="button button-outline" type="button" data-close-dialog>Keep thinking</button><button class="button check-button" id="confirm-new-game" type="button">Start fresh <span aria-hidden="true">↗</span></button></div></div></dialog>
+    <noscript><p class="noscript-note">This game needs JavaScript. Enable it in your browser to start cracking codes.</p></noscript>
+  </body>
+</html>
